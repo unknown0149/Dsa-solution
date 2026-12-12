@@ -1,19 +1,11 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        boolean arr[]=new boolean[nums.length];
-        Arrays.fill(arr,false);
-
-        arr[0]=true;
-        for(int i=1;i<nums.length;i++)
-        {
-            for(int j=i-1;j>=0;j--)
-            {
-                if(nums[j]+j>=i)arr[i]=true;
-            }
-            if(!arr[i])
-            return arr[i];
+        int max=0;
+        for(int i=0;i<nums.length;i++)
+        {   if(i>max) return false;
+            max=Math.max(max,i+nums[i]);
         }
 
-        return arr[nums.length-1];
+        return true;
     }
 }
