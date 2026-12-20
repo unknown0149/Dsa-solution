@@ -3,8 +3,8 @@ class Solution {
         
         long sum=0;
         for(int i=0;i<nums.length;i++)
-        {long max=Long.MIN_VALUE;
-        long min=Long.MAX_VALUE;
+        {int max=Integer.MIN_VALUE;
+        int min=Integer.MAX_VALUE;
             for(int j=i;j>=0;j--)
             {
                 min=Math.min(min,nums[j]);
