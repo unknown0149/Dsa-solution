@@ -1,16 +1,16 @@
 class Solution {
     public long subArrayRanges(int[] nums) {
+        
         long sum=0;
         for(int i=0;i<nums.length;i++)
-        { PriorityQueue<Integer> minQueue=new PriorityQueue<>();
-            PriorityQueue<Integer> maxQueue=new PriorityQueue<>(
-                (a,b)->b-a
-            );
+        {long max=Long.MIN_VALUE;
+        long min=Long.MAX_VALUE;
             for(int j=i;j>=0;j--)
             {
-                minQueue.offer(nums[j]);
-                maxQueue.offer(nums[j]);
-                sum+=maxQueue.peek()-minQueue.peek();
+                min=Math.min(min,nums[j]);
+                max=Math.max(max,nums[j]);
+
+                sum+=max-min;
             }
         }
 
