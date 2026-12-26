@@ -8,17 +8,16 @@ class Solution {
         }
         int num=1;
         while(queue.size()!=1)
-        {
-            while(num<k)
+        {   int rotations=(k-1)%queue.size();
+            while(rotations>0)
             {
                 queue.addLast(queue.removeFirst());
-                num++;
+                rotations--;
             }
-            if(num==k)
-            {
+            
                 queue.removeFirst();
-                num=1;
-            }
+                
+            
             
         }
         return queue.removeFirst();
